@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>チャットワーク返信アシスタント</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <div class="max-w-2xl mx-auto px-4 py-10">
+
+    <!-- Header -->
+    <header class="text-center mb-8">
+      <h1 class="text-2xl font-bold text-gray-800">チャットワーク返信アシスタント</h1>
+      <p class="text-gray-500 mt-1 text-sm">自然な日本語で返信文を作成します</p>
+    </header>
+
+    <!-- Main Card -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+
+      <!-- Tab Navigation -->
+      <div class="flex border-b border-gray-100">
+        <button class="tab-btn active" data-tab="main">返信生成</button>
+        <button class="tab-btn" data-tab="templates">テンプレート</button>
+        <button class="tab-btn" data-tab="history">履歴</button>
+      </div>
+
+      <!-- Main Tab Panel -->
+      <div id="panel-main" class="p-6 space-y-6">
+
+        <!-- Input Section -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2" for="inputMessage">
+            受信したメッセージ
+          </label>
+          <textarea
+            id="inputMessage"
+            class="w-full h-36 px-4 py-3 border border-gray-200 rounded-xl text-sm resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+            placeholder="Chatworkで受け取ったメッセージを貼り付けてください..."
+          ></textarea>
+          <div class="flex items-center gap-3 mt-2">
+            <button id="saveTemplateBtn" class="text-xs text-gray-400 hover:text-blue-600 transition-colors">
+              ＋ テンプレートとして保存
+            </button>
+            <span class="text-gray-200">|</span>
+            <button id="selectTemplateBtn" class="text-xs text-gray-400 hover:text-blue-600 transition-colors">
+              📋 テンプレートから選択
+            </button>
+          </div>
+        </div>
+
+        <!-- Politeness Level -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-3">
+            丁寧レベル
+          </label>
+          <div class="grid grid-cols-3 gap-3" id="levelSelector">
+            <button class="level-btn" data-level="normal">
+              <span class="level-icon">😊</span>
+              <span class="level-label">普通</span>
+              <span class="level-desc">カジュアルな敬語</span>
+            </button>
+            <button class="level-btn active" data-level="polite">
+              <span class="level-icon">🤝</span>
+              <span class="level-label">丁寧</span>
+              <span class="level-desc">標準的な敬語</span>
+            </button>
+            <button class="level-btn" data-level="very-polite">
+              <span class="level-icon">🎩</span>
+              <span class="level-label">とても丁寧</span>
+              <span class="level-desc">格式ある敬語</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Generate Button -->
+        <button
+          id="generateBtn"
+          class="w-full py-3 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-medium rounded-xl transition-colors duration-200 flex items-center justify-center gap-2"
+        >
+          <span id="btnSpinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+          <span id="btnIcon">✨</span>
+          <span id="btnText">返信を生成する</span>
+        </button>
+
+        <!-- Error Message -->
+        <div id="errorMessage" class="hidden items-start gap-2 p-3 bg-red-50 border border-red-200 rounded-xl text-sm text-red-700">
+          <span>⚠️</span>
+          <span id="errorText"></span>
+        </div>
+
+        <!-- Output Section -->
+        <div id="outputSection" class="hidden">
+          <label class="block text-sm font-medium text-gray-700 mb-2" for="outputMessage">
+            生成された返信文
+          </label>
+          <textarea
+            id="outputMessage"
+            class="w-full h-36 px-4 py-3 border border-gray-200 rounded-xl text-sm resize-none bg-gray-50 focus:outline-none"
+            readonly
+          ></textarea>
+          <button
+            id="copyBtn"
+            class="mt-3 w-full py-2.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium rounded-xl transition-colors duration-200 flex items-center justify-center gap-2"
+          >
+            <span id="copyText">📋 コピーする</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Templates Tab Panel -->
+      <div id="panel-templates" class="p-6 hidden">
+
+        <h2 class="text-sm font-medium text-gray-700 mb-4">保存済みテンプレート</h2>
+
+        <!-- Empty state -->
+        <div id="templateEmpty" class="hidden text-center py-10">
+          <p class="text-gray-400 text-sm">テンプレートがありません</p>
+          <p class="text-gray-400 text-xs mt-1">返信生成タブで「＋ テンプレートとして保存」から追加できます</p>
+        </div>
+
+        <!-- Template list -->
+        <div id="templateList" class="space-y-3"></div>
+
+      </div>
+
+    </div>
+
+      <!-- History Tab Panel -->
+      <div id="panel-history" class="p-6 hidden">
+
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-sm font-medium text-gray-700">生成履歴（最新20件）</h2>
+          <button id="historyClearBtn" class="hidden text-xs text-red-400 hover:text-red-600 transition-colors">
+            全て削除
+          </button>
+        </div>
+
+        <!-- Empty state -->
+        <div id="historyEmpty" class="hidden text-center py-10">
+          <p class="text-gray-400 text-sm">履歴がありません</p>
+          <p class="text-gray-400 text-xs mt-1">返信を生成すると自動的に保存されます</p>
+        </div>
+
+        <!-- History list -->
+        <div id="historyList" class="space-y-3"></div>
+
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <p class="text-center text-xs text-gray-400 mt-6">
+      外国人エンジニアの日本語返信をサポートします
+    </p>
+
+  </div>
+
+  <!-- Template Name Modal -->
+  <div id="templateModal" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center z-50 px-4">
+    <div class="bg-white rounded-2xl p-6 w-full max-w-sm shadow-xl">
+      <h3 class="font-bold text-gray-800 mb-1">テンプレートとして保存</h3>
+      <p class="text-xs text-gray-400 mb-4 truncate" id="templateModalPreview"></p>
+      <label class="block text-sm font-medium text-gray-700 mb-2" for="templateNameInput">
+        テンプレート名
+      </label>
+      <input
+        id="templateNameInput"
+        type="text"
+        maxlength="30"
+        class="w-full px-3 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+        placeholder="例：会議リマインド"
+      >
+      <p id="templateModalError" class="text-xs text-red-600 mt-1 min-h-[16px]"></p>
+      <div class="flex gap-2 mt-3">
+        <button id="templateModalCancel" class="flex-1 py-2.5 border border-gray-300 rounded-xl text-sm text-gray-600 hover:bg-gray-50 transition-colors">
+          キャンセル
+        </button>
+        <button id="templateModalSave" class="flex-1 py-2.5 bg-blue-600 text-white rounded-xl text-sm font-medium hover:bg-blue-700 transition-colors">
+          保存
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/history.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

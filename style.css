@@ -1,0 +1,275 @@
+/* ── Level selector buttons ───────────────── */
+
+.level-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 8px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+  background: white;
+  gap: 4px;
+  width: 100%;
+}
+
+.level-btn:hover {
+  border-color: #93c5fd;
+  background-color: #eff6ff;
+}
+
+.level-btn.active {
+  border-color: #3b82f6;
+  background-color: #eff6ff;
+}
+
+.level-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.level-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.level-btn.active .level-label {
+  color: #2563eb;
+}
+
+.level-desc {
+  font-size: 0.7rem;
+  color: #9ca3af;
+  text-align: center;
+}
+
+/* ── Tab navigation ───────────────────────── */
+
+.tab-btn {
+  flex: 1;
+  padding: 12px 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #6b7280;
+  border-bottom: 2px solid transparent;
+  background: none;
+  cursor: pointer;
+  transition: color 0.15s, border-bottom-color 0.15s;
+}
+
+.tab-btn:hover {
+  color: #374151;
+}
+
+.tab-btn.active {
+  color: #2563eb;
+  border-bottom-color: #2563eb;
+}
+
+/* ── Template list items ──────────────────── */
+
+.template-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.template-item:hover {
+  border-color: #93c5fd;
+  background-color: #f8faff;
+}
+
+.template-item-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.template-item-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 2px;
+}
+
+.template-item-preview {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.template-item-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.template-use-btn {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #2563eb;
+  padding: 4px 10px;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  transition: background-color 0.15s;
+  white-space: nowrap;
+}
+
+.template-use-btn:hover {
+  background-color: #eff6ff;
+}
+
+.template-delete-btn {
+  font-size: 0.75rem;
+  color: #ef4444;
+  padding: 4px 10px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  transition: background-color 0.15s;
+  white-space: nowrap;
+}
+
+.template-delete-btn:hover {
+  background-color: #fef2f2;
+}
+
+/* ── History list items ───────────────────── */
+
+.history-item {
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.history-item:hover {
+  border-color: #93c5fd;
+  background-color: #f8faff;
+}
+
+.history-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.history-date {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.history-level-badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  background-color: #eff6ff;
+  color: #2563eb;
+}
+
+.history-preview-input {
+  font-size: 0.8rem;
+  color: #374151;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 2px;
+}
+
+.history-preview-reply {
+  font-size: 0.75rem;
+  color: #6b7280;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 8px;
+}
+
+.history-item-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.history-restore-btn {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #2563eb;
+  padding: 4px 10px;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  transition: background-color 0.15s;
+  white-space: nowrap;
+}
+
+.history-restore-btn:hover {
+  background-color: #eff6ff;
+}
+
+.history-delete-btn {
+  font-size: 0.75rem;
+  color: #ef4444;
+  padding: 4px 10px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  transition: background-color 0.15s;
+  white-space: nowrap;
+}
+
+.history-delete-btn:hover {
+  background-color: #fef2f2;
+}
+
+/* ── Animations ───────────────────────────── */
+
+#outputSection,
+#errorMessage {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── State styles ─────────────────────────── */
+
+#copyBtn.copy-success {
+  color: #16a34a;
+  border-color: #86efac;
+  background-color: #f0fdf4;
+}
+
+#generateBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+#inputMessage.input-error {
+  border-color: #f87171;
+  box-shadow: 0 0 0 2px #fecaca;
+}
